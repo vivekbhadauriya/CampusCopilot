@@ -1,12 +1,21 @@
-# React + Vite
+# CampusCopilot (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An AI-powered campus assistant web application built with **React 18, Vite, Tailwind CSS, and Framer Motion**, designed to help students manage academic reminders, query campus FAQs, discover nearby food spots, and converse with an LLM-backed assistant.
 
-Currently, two official plugins are available:
+> Built for **HackIndia 2025** (Top 12 of 1,000+ teams).  
+> Backend repository: [`CampusCopilotBackend`](https://github.com/vivekbhadauriya/CampusCopilotBackend)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
+- **Conversational Campus Assistant (`/chat`)**: Multi-turn chat interface backed by FastAPI + LangChain (`Mixtral-8x7B`) with local FAQ/food knowledge base fallback and browser voice-to-text input.
+- **Reminders Manager (`/reminders`)**: Create, toggle completion, and delete task reminders persisted via async SQLAlchemy/SQLite.
+- **Campus Food Finder (`/food`)**: Search nearby food options via backend Places/local data integration.
 
-## Expanding the ESLint configuration
+## Local Setup
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Set `VITE_API_URL` in `.env` to your running `CampusCopilotBackend` URL (default: `http://localhost:8000/api`).
